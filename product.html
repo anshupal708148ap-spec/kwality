@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Kwality Walls — Products</title>
+  <style>
+    :root{
+      --bg:#f7f8fb; --card:#ffffff; --accent:#ff6b6b; --muted:#6b7280;
+      --shadow: 0 6px 18px rgba(16,24,40,0.06);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+    }
+    *{box-sizing:border-box}
+    body{margin:0;background:var(--bg);color:#0f172a}
+    header{background:linear-gradient(90deg,#ffedd5 0%, #fff7ed 100%);padding:28px 20px;display:flex;align-items:center;gap:16px}
+    .logo{display:flex;align-items:center;gap:12px}
+    .logo img{height:52px;width:52px;border-radius:10%}
+    .site-title{font-size:20px;font-weight:700}
+    .subtitle{color:var(--muted);font-size:13px}
+    .container{max-width:1100px;margin:28px auto;padding:0 20px}
+    .controls{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-bottom:18px}
+    .search{flex:1;min-width:200px}
+    .search input{width:100%;padding:10px 12px;border:1px solid #e6e9ef;border-radius:8px}
+    .filters{display:flex;gap:8px}
+    button.btn{background:var(--accent);color:white;padding:10px 12px;border-radius:10px;border:none;cursor:pointer}
+    .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:18px}
+    .card{background:var(--card);padding:14px;border-radius:14px;box-shadow:var(--shadow);display:flex;flex-direction:column;gap:12px}
+    .card img{width:100%;height:160px;object-fit:cover;border-radius:10px}
+    .card h3{margin:0;font-size:16px}
+    .meta{display:flex;justify-content:space-between;align-items:center;color:var(--muted);font-size:13px}
+    .badge{background:#f1f5f9;padding:6px 8px;border-radius:999px;font-weight:600}
+    .price{font-weight:700}
+    .actions{display:flex;gap:8px}
+    .outline{background:transparent;border:1px solid #e6e9ef;padding:8px 10px;border-radius:8px;cursor:pointer}
+    footer{max-width:1100px;margin:28px auto;padding:20px;font-size:14px;color:var(--muted)}
+    @media (max-width:520px){header{flex-direction:column;align-items:flex-start}}
+  </style>
+</head>
+<body>
+  <header>
+    <div class="logo">
+      <img src="C:\Users\Anshu\OneDrive\Documents\logo.JPG" width="100" height="auto">
+      <div>
+        <div class="site-title">Kwality Walls</div>
+        <div class="subtitle">Delicious ice creams & frozen treats</div>
+      </div>
+    </div>
+    <div style="margin-left:auto;display:flex;gap:10px;align-items:center">
+      <button class="outline">Store Locator</button>
+      <button class="btn">Contact Us</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="controls">
+      <div class="search">
+        <input id="q" placeholder="Search flavours, products..." />
+      </div>
+      <div class="filters">
+        <select id="category">
+          <option value="all">All Types</option>
+          <option value="cone">Cones</option>
+          <option value="stick">Ice Cream Sticks</option>
+          <option value="tubs">Tubs</option>
+          <option value="novelty">Novelty</option>
+        </select>
+        <select id="sort">
+          <option value="popular">Most Popular</option>
+          <option value="price_low">Price: Low &uarr;</option>
+          <option value="price_high">Price: High &darr;</option>
+        </select>
+        <button class="btn" id="reset">Reset</button>
+      </div>
+    </section>
+
+    <section>
+      <div id="grid" class="grid" aria-live="polite">
+        <!-- Product cards will be injected here by JS -->
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    Tip: Replace placeholder images with real product photos. Prices and availability vary by location.
+  </footer>
+
+  <script>
+    // Sample product data you can replace with real data or API
+    const products = [
+      {id:1,name:'Classic Vanilla Cone',type:'cone',price:30,tag:'Best seller',img:'https://via.placeholder.com/400x300.png?text=Vanilla+Cone'},
+      {id:2,name:'Chocolate Brick (Tubs)',type:'tubs',price:220,tag:'Family Pack',img:'https://via.placeholder.com/400x300.png?text=Chocolate+Tub'},
+      {id:3,name:'Cornetto Choco LeCrunch',type:'cone',price:40,tag:'Crunchy',img:'https://via.placeholder.com/400x300.png?text=Cornetto'},
+      {id:4,name:'Magnum Classic',type:'stick',price:80,tag:'Premium',img:'https://via.placeholder.com/400x300.png?text=Magnum'},
+      {id:5,name:'Kwality Walls Stick (Mango)',type:'stick',price:35,tag:'Fruity',img:'https://via.placeholder.com/400x300.png?text=Mango+Stick'},
+      {id:6,name:'Mini Cups (Assorted)',type:'novelty',price:120,tag:'Party Pack',img:'https://via.placeholder.com/400x300.png?text=Mini+Cups'}
+    ];
+
+    const grid = document.getElementById('grid');
+    const q = document.getElementById('q');
+    const category = document.getElementById('category');
+    const sort = document.getElementById('sort');
+    const reset = document.getElementById('reset');
+
+    function render(list){
+      grid.innerHTML = '';
+      if(list.length===0){ grid.innerHTML = '<p style="color:var(--muted)">No products match your search.</p>'; return }
+      list.forEach(p=>{
+        const card = document.createElement('article');
+        card.className='card';
+        card.innerHTML = `
+          <img src="${p.img}" alt="${p.name}">
+          <h3>${p.name}</h3>
+          <div class="meta">
+            <div class="badge">${p.tag}</div>
+            <div class="price">₹${p.price}</div>
+          </div>
+          <div class="actions">
+            <button class="outline" onclick="view(${p.id})">Details</button>
+            <button class="btn" onclick="buy(${p.id})">Buy</button>
+          </div>
+        `;
+        grid.appendChild(card);
+      })
+    }
+
+    function view(id){
+      const p = products.find(x=>x.id===id);
+      alert(p.name + '\nType: ' + p.type + '\nPrice: ₹' + p.price);
+    }
+    function buy(id){
+      const p = products.find(x=>x.id===id);
+      alert('Added to cart: ' + p.name);
+    }
+
+    function filterAndSort(){
+      const term = q.value.trim().toLowerCase();
+      let list = products.filter(p=>{
+        const matchesTerm = p.name.toLowerCase().includes(term) || p.tag.toLowerCase().includes(term);
+        const matchesCat = category.value==='all' || p.type===category.value;
+        return matchesTerm && matchesCat;
+      });
+      if(sort.value==='price_low') list.sort((a,b)=>a.price-b.price);
+      if(sort.value==='price_high') list.sort((a,b)=>b.price-a.price);
+      render(list);
+    }
+
+    q.addEventListener('input', filterAndSort);
+    category.addEventListener('change', filterAndSort);
+    sort.addEventListener('change', filterAndSort);
+    reset.addEventListener('click', ()=>{ q.value=''; category.value='all'; sort.value='popular'; filterAndSort(); });
+
+    // initial render
+    render(products);
+  </script>
+</body>
+</html>

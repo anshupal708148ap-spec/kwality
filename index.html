@@ -1,0 +1,216 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Kwality Wall's — Finest Ice Creams</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Raleway:wght@300;400;600;700&family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+  <style>
+    :root{--accent:#e60012;--cream:#fff7f8;--muted:#6b6b6b;--card:#ffffff;--glass: rgba(255,255,255,0.65)}
+    *{box-sizing:border-box}
+    body{font-family:'Poppins', 'Raleway', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;margin:0;background:linear-gradient(180deg,#fff9fb 0%, #fff 60%);color:#222}
+    header{display:flex;align-items:center;justify-content:space-between;padding:18px 28px;background:transparent;position:sticky;top:0;backdrop-filter: blur(6px);z-index:50}
+    .brand{display:flex;align-items:center;gap:14px}
+    .brand img{height:56px;width:auto}
+    nav{display:flex;gap:18px;align-items:center}
+    nav a{color:#222;text-decoration:none;font-weight:600;padding:8px 12px;border-radius:10px}
+    nav a.cta{background:var(--accent);color:#fff}
+    .hamburger{display:none}
+
+    .hero{display:grid;grid-template-columns:1fr 460px;gap:40px;align-items:center;padding:56px 6%;min-height:72vh}
+    .hero .left h1{font-size:44px;line-height:1.02;margin:0 0 14px}
+    .hero .left p{color:var(--muted);margin:0 0 22px}
+    .cta-row{display:flex;gap:14px}
+    .btn{background:var(--accent);color:#fff;border:none;padding:14px 20px;border-radius:12px;font-weight:700;cursor:pointer}
+    .btn.secondary{background:transparent;color:var(--accent);border:2px solid var(--accent)}
+
+    .card{background:var(--card);border-radius:18px;padding:18px;box-shadow:0 8px 30px rgba(226,0,18,0.08)}
+    .features{display:flex;gap:14px;margin-top:18px}
+    .feature{flex:1;padding:12px;border-radius:12px;background:linear-gradient(180deg, #fff 0%, #fffdfc 100%);text-align:center}
+    .feature h4{margin:8px 0 6px}
+
+    .products{padding:32px 6%;display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+    .product{border-radius:14px;padding:14px;background:linear-gradient(180deg,var(--glass),#fff);text-align:center}
+    .product img{width:100%;height:180px;object-fit:cover;border-radius:10px}
+    .product h3{margin:12px 0 6px}
+    .product p{color:var(--muted);font-size:14px}
+
+    .split{display:flex;gap:18px;padding:32px 6%;align-items:center}
+    .testimonial{flex:1;background:linear-gradient(180deg,#fff,#fffefc);padding:22px;border-radius:14px}
+
+    footer{padding:28px 6%;display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap;color:var(--muted)}
+
+    /* responsive */
+    @media (max-width:980px){
+      .hero{grid-template-columns:1fr;min-height:unset;padding:36px 5%}
+      .products{grid-template-columns:repeat(2,1fr)}
+    }
+    @media (max-width:680px){
+      nav{display:none}
+      .hamburger{display:block}
+      .products{grid-template-columns:1fr}
+      .brand img{height:48px}
+      .hero .left h1{font-size:32px}
+      header{padding:12px}
+    }
+
+    /* small effects */
+    .badge{background:rgba(230,0,18,0.1);color:var(--accent);padding:6px 12px;border-radius:999px;font-weight:700;display:inline-block}
+    .pill{display:inline-block;padding:8px 12px;border-radius:999px;background:#fff;box-shadow:0 6px 22px rgba(0,0,0,0.04);font-weight:600}
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <!-- Place the provided logo file in the same folder as this HTML and name it logo.jpg -->
+      <img src="C:\Users\Anshu\OneDrive\Documents\logo.jpg" width="100" height="auto">
+      <div style="line-height:1">
+        <div style="font-weight:700">Kwality Wall's</div>
+        <small style="color:var(--muted);font-weight:600">Since 1956 • India's favourite</small>
+      </div>
+    </div>
+
+    <nav>
+      <a href="home.html">Home</a>
+      <a href="flavour1.html">Flavours</a>
+      <a href="product.html">Products</a>
+      <a href="contect.html">Contect</a>
+      <a href="#story">Our Story</a>
+      <a class="cta" href="buyy.html">Buy Now</a>
+    </nav>
+
+    <button class="hamburger" aria-label="open menu" onclick="toggleMenu()">☰</button>
+  </header>
+
+  <section class="hero">
+    <div class="left">
+      <div class="badge">Best Seller</div>
+      <h1>Rediscover joy — one scoop at a time.</h1>
+      <p>Kwality Wall's brings premium flavours crafted from quality ingredients. From classic vanilla to exotic kulfi, there's a scoop for every smile.</p>
+
+      <div class="cta-row">
+        <button class="btn" onclick="document.getElementById('products').scrollIntoView({behavior:'smooth'})">Explore Flavours</button>
+        <button class="btn" secondary" onclick="document.getElementById('story').scrollIntoView({behavior:'smooth'})">Our Story</button>
+      </div>
+
+      <div class="features">
+        <div class="feature card">
+          <strong>100+ Flavours</strong>
+          <div style="color:var(--muted);font-size:13px">Classic & limited edition</div>
+        </div>
+        <div class="feature card">
+          <strong>Farm Fresh Milk</strong>
+          <div style="color:var(--muted);font-size:13px">Sourced responsibly</div>
+        </div>
+        <div class="feature card">
+          <strong>Trusted Quality</strong>
+          <div style="color:var(--muted);font-size:13px">Millions of smiles</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card" style="padding:18px;max-width:520px;margin:auto">
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:12px">
+        <div>
+          <div style="font-weight:800;font-size:18px">Featured: Royal Kulfi</div>
+          <div style="color:var(--muted);font-size:14px">Creamy, nutty, and fragrant — made the traditional way.</div>
+        </div>
+        <div>
+          <div class="pill">4.8 ★</div>
+        </div>
+      </div>
+
+      <div style="margin-top:14px">
+        <img src="C:\Users\Anshu\OneDrive\Documents\kul.JPG" alt="kulfi" style="width:100%;height:400px;object-fit:cover;border-radius:12px;margin-top:12px">
+      </div>
+
+      <div style="display:flex;gap:12px;margin-top:12px">
+        <button class="btn">Shop Now</button>
+        <button class="btn secondary" onclick="toggleTaste()">Take a Taste Quiz</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="products" class="products">
+    <!-- Example product cards. Replace placeholder images with real ones if you have them -->
+    <div class="product card">
+      <img src="C:\Users\Anshu\OneDrive\Documents\vanila.JPG" alt="vanilla">
+      <h3>Classic Vanilla</h3>
+      <p>Pure, creamy, and timeless.</p>
+    </div>
+    <div class="product card">
+      <img src="C:\Users\Anshu\OneDrive\Documents\cho.JPG" alt="choco">
+      <h3>Chocolate Fudge</h3>
+      <p>Rich chocolate swirls & brownie bits.</p>
+    </div>
+    <div class="product card">
+      <img src="C:\Users\Anshu\OneDrive\Documents\straw.JPG" alt="straw">
+      <h3>Strawberry Burst</h3>
+      <p>Real fruit pieces and vibrant taste.</p>
+    </div>
+    <div class="product card">
+      <img src="C:\Users\Anshu\OneDrive\Documents\kul.JPG" alt="kulfi2">
+      <h3>Royal Kulfi</h3>
+      <p>Slow-cooked milk, aromatic spices.</p>
+    </div>
+    <div class="product card">
+      <img src="C:\Users\Anshu\OneDrive\Documents\man.JPG" alt="mango">
+      <h3>Mango Delight</h3>
+      <p>Summer's favourite — mango pulp & cream.</p>
+    </div>
+    <div class="product card">
+      <img src="C:\Users\Anshu\OneDrive\Documents\pisc.JPG" alt="pistachio">
+      <h3>Pistachio Crunch</h3>
+      <p>Nutty, crunchy & indulgent.</p>
+    </div>
+  </section>
+
+  <section id="story" class="split">
+    <div style="flex:1">
+      <h2>Our Story</h2>
+      <p style="color:var(--muted)">Kwality Wall's started with a small mission: make ice cream that brings people together. Over decades we grew by sticking to quality, sustainable sourcing and recipes that celebrate Indian and global flavours.</p>
+      <ul style="color:var(--muted)">
+        <li>Responsible sourcing and farmer partnerships</li>
+        <li>Continuous innovation in flavours and formats</li>
+        <li>Nationwide distribution with local touch</li>
+      </ul>
+    </div>
+    <div style="flex:1">
+      <div class="testimonial card">
+        <strong>What people say</strong>
+        <p style="color:var(--muted)">"The Mango Delight brings me back to childhood summers — perfect balance of fruit and cream!" — Ananya</p>
+        <p style="color:var(--muted)">"Reliable, delicious and always a crowd pleaser. Kwality Wall's makes every party better." — Rohit</p>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div>
+      <strong>Kwality Wall's</strong>
+      <div style="color:var(--muted);margin-top:6px">Enjoy responsibly. Follow us on social media for new flavours & offers.</div>
+    </div>
+    <div style="display:flex;gap:18px;align-items:center">
+      <div>
+        <div style="font-weight:700">Contact</div>
+        <div style="color:var(--muted)">hello@kwalitywalls.example</div>
+      </div>
+      <div style="text-align:right">
+        <small style="color:var(--muted)">© Kwality Wall's — All rights reserved</small>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    function toggleMenu(){
+      const nav = document.querySelector('nav');
+      if(nav.style.display === 'flex') nav.style.display = '';
+      else nav.style.display = 'flex';
+    }
+    function toggleTaste(){
+      alert('Quick quiz coming soon! Meanwhile — try our Mango Delight or Royal Kulfi.');
+    }
+  </script>
+</body>
+</html>

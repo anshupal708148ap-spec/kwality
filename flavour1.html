@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Kwality Wall's — Ice Cream Flavors</title>
+  <style>
+    :root{
+      --bg:#f7fbff; --card:#ffffff; --muted:#6b7280; --accent:#ff6b6b;
+      --glass: rgba(255,255,255,0.6);
+      font-family: Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+    }
+    body{margin:0;background:linear-gradient(180deg,var(--bg),#fff);color:#111}
+    header{padding:28px 20px;background:linear-gradient(90deg,#fff 0%,#f0f9ff 100%);box-shadow:0 6px 18px rgba(12,44,63,0.06)}
+    .container{max-width:1100px;margin:0 auto}
+    h1{margin:0;font-size:28px;letter-spacing:-0.2px}
+    p.lead{margin:6px 0 0;color:var(--muted)}
+
+    .controls{display:flex;gap:12px;align-items:center;margin:18px 0}
+    .search{flex:1;display:flex;align-items:center;background:var(--card);padding:8px 12px;border-radius:10px;box-shadow:0 2px 6px rgba(15,23,42,0.04)}
+    .search input{border:0;outline:0;font-size:15px;width:100%;padding:8px}
+    .select{background:var(--card);padding:8px;border-radius:10px;box-shadow:0 2px 6px rgba(15,23,42,0.04)}
+
+    .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:16px;margin-top:18px}
+    .card{background:var(--card);border-radius:14px;padding:14px;display:flex;gap:12px;align-items:center;box-shadow:0 6px 20px rgba(9,30,63,0.06);transition:transform .16s ease}
+    .card:hover{transform:translateY(-6px)}
+    .thumb{width:64px;height:64px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:28px;background:linear-gradient(135deg,#fff,#fff);box-shadow:0 6px 14px rgba(0,0,0,0.04)}
+    .meta{flex:1}
+    .meta h3{margin:0;font-size:16px}
+    .meta p{margin:6px 0 0;color:var(--muted);font-size:13px}
+    .tag{display:inline-block;background:linear-gradient(90deg,#fff,#fff);padding:6px 8px;border-radius:999px;font-size:12px;color:var(--muted);border:1px solid rgba(15,23,42,0.04)}
+
+    footer{padding:28px 20px;text-align:center;color:var(--muted);font-size:13px}
+
+    @media (max-width:520px){h1{font-size:20px}.controls{flex-direction:column;align-items:stretch}.thumb{width:56px;height:56px}}
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container">
+      <h1>Kwality Wall's — Ice cream flavors</h1>
+      <p class="lead">A simple HTML page that lists popular Kwality Wall's ice‑cream flavors with search and filter.</p>
+    </div>
+  </header>
+
+  <main class="container" style="padding:20px">
+    <div class="controls">
+      <div class="search">
+        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#9aa3b2" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+        <input id="q" placeholder="Search flavors (eg. vanilla, chocolate)..." oninput="render()" />
+      </div>
+      <div class="select">
+        <label for="cat" style="font-size:13px;color:var(--muted);margin-right:8px">Category</label>
+        <select id="cat" onchange="render()">
+          <option value="all">All</option>
+          <option value="classic">Classic</option>
+          <option value="premium">Premium</option>
+          <option value="fruit">Fruit</option>
+          <option value="kulfi">Kulfi & Traditional</option>
+        </select>
+      </div>
+    </div>
+
+    <div id="grid" class="grid"></div>
+
+  </main>
+
+  <footer>
+    Tip: Click a flavor to copy its name to clipboard.
+  </footer>
+
+  <script>
+    const flavors = [
+      {name:'Vanilla', desc:'Classic creamy vanilla.', category:'classic', emoji:'🍦'},
+      {name:'Chocolate', desc:'Rich chocolate delight.', category:'classic', emoji:'🍫'},
+      {name:'Butterscotch', desc:'Sweet & crunchy butterscotch.', category:'classic', emoji:'🍮'},
+      {name:'Strawberry', desc:'Fresh strawberry taste.', category:'fruit', emoji:'🍓'},
+      {name:'Mango', desc:'Alphonso-style mango.', category:'fruit', emoji:'🥭'},
+      {name:'Kesar Pista', desc:'Saffron & pistachio luxury.', category:'premium', emoji:'🌰'},
+      {name:'Belgian Chocolate', desc:'Intense Belgian chocolate.', category:'premium', emoji:'🍫'},
+      {name:'Chocolate Brownie', desc:'Brownie bits in chocolate ice cream.', category:'premium', emoji:'🧁'},
+      {name:'Pistachio', desc:'Roasted pistachios in creamy base.', category:'premium', emoji:'🥜'},
+      {name:'Kulfi', desc:'Traditional Indian kulfi texture.', category:'kulfi', emoji:'🍨'},
+      {name:'Rabri', desc:'Sweet condensed-milk style.', category:'kulfi', emoji:'🍮'},
+      {name:'Mint Choco Chip', desc:'Refreshing mint with chips.', category:'classic', emoji:'🌿'},
+      {name:'Cookies & Cream', desc:'Creamy with cookie chunks.', category:'classic', emoji:'🍪'},
+      {name:'Black Currant', desc:'Tangy blackcurrant flavour.', category:'fruit', emoji:'🫐'},
+      {name:'Kaju Draksh', desc:'Cashew & raisin indulgence.', category:'premium', emoji:'🥜'}
+    ];
+
+    function render(){
+      const q = document.getElementById('q').value.trim().toLowerCase();
+      const cat = document.getElementById('cat').value;
+      const grid = document.getElementById('grid');
+      grid.innerHTML = '';
+      const filtered = flavors.filter(f => {
+        if(cat !== 'all' && f.category !== cat) return false;
+        if(!q) return true;
+        return f.name.toLowerCase().includes(q) || f.desc.toLowerCase().includes(q);
+      });
+
+      if(filtered.length === 0){
+        grid.innerHTML = '<div style="grid-column:1/-1;padding:28px;border-radius:12px;background:linear-gradient(90deg,#fff,#fff);text-align:center;color:var(--muted)">No flavors found.</div>';
+        return;
+      }
+
+      filtered.forEach(f => {
+        const card = document.createElement('button');
+        card.className = 'card';
+        card.type = 'button';
+        card.onclick = () => {
+          navigator.clipboard?.writeText(f.name).then(()=>alert('Copied "'+f.name+'" to clipboard'));
+        };
+
+        card.innerHTML = `
+          <div class="thumb" aria-hidden="true">${f.emoji}</div>
+          <div class="meta">
+            <h3>${f.name} <span class="tag">${f.category}</span></h3>
+            <p>${f.desc}</p>
+          </div>
+        `;
+        grid.appendChild(card);
+      });
+    }
+
+    // initial render
+    render();
+  </script>
+</body>
+</html>

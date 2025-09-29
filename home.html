@@ -1,0 +1,452 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Kwality Wall's — Ice Cream</title>
+
+  <!-- Google Font (optional) -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root{
+      --primary:#e73b7b; /* brand-accent */
+      --accent:#ffb84d;
+      --bg:#fff7f9;
+      --text:#222;
+      --muted:#666;
+      --card:#fff;
+      --radius:12px;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family:"Poppins",system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial;
+      color:var(--text);
+      background:linear-gradient(180deg,#fff 0%, #fff7fb 100%);
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      line-height:1.4;
+    }
+
+    /* Header */
+    .site-header{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:20px;
+      padding:18px 28px;
+      background:rgba(255,255,255,0.9);
+      position:sticky;
+      top:0;
+      z-index:100;
+      box-shadow:0 1px 10px rgba(18,18,18,0.04);
+    }
+    .logo{
+      display:flex;
+      align-items:center;
+      gap:12px;
+      text-decoration:none;
+      color:var(--text);
+    }
+    .logo .mark{
+      width:44px;
+      height:44px;
+      border-radius:10px;
+      background:linear-gradient(135deg,var(--primary),#ff6fa8);
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      color:#fff;
+      font-weight:700;
+      font-size:18px;
+      box-shadow:0 2px 8px rgba(231,59,123,0.18);
+    }
+    nav { display:flex; gap:18px; align-items:center; }
+    nav a{
+      text-decoration:none;
+      color:var(--muted);
+      font-weight:600;
+      padding:8px 10px;
+      border-radius:8px;
+      transition:all .18s;
+    }
+    nav a:hover{background:rgba(230,230,230,0.12); color:var(--text)}
+    .cta{
+      display:inline-flex;
+      align-items:center;
+      gap:8px;
+      background:var(--primary);
+      color:white;
+      padding:10px 14px;
+      border-radius:10px;
+      text-decoration:none;
+      font-weight:700;
+      box-shadow:0 6px 18px rgba(231,59,123,0.14);
+    }
+
+    /* Mobile nav toggle */
+    .mobile-toggle{
+      display:none;
+      background:transparent;
+      border:0;
+      cursor:pointer;
+    }
+
+    /* Hero */
+    .hero{
+      display:grid;
+      grid-template-columns:1fr 420px;
+      gap:36px;
+      align-items:center;
+      padding:40px 6%;
+    }
+    .hero-left{
+      max-width:740px;
+    }
+    .eyebrow{
+      display:inline-block;
+      color:var(--primary);
+      font-weight:700;
+      background:rgba(231,59,123,0.06);
+      padding:8px 12px;
+      border-radius:999px;
+      font-size:13px;
+    }
+    h1{
+      margin:18px 0 10px 0;
+      font-size:40px;
+      line-height:1.05;
+      color:var(--text);
+    }
+    p.lead{color:var(--muted); font-size:17px; margin:0 0 18px}
+    .hero-cta{display:flex; gap:12px; margin-top:14px;}
+    .btn{padding:12px 16px; border-radius:10px; text-decoration:none; font-weight:700}
+    .btn-primary{background:var(--primary); color:white; box-shadow:0 8px 20px rgba(231,59,123,0.12)}
+    .btn-outline{background:transparent; border:1px solid rgba(34,34,34,0.06); color:var(--text)}
+
+    /* Hero right card */
+    .hero-card{
+      background:linear-gradient(180deg,#fff,#fff9fb);
+      border-radius:18px;
+      padding:18px;
+      box-shadow:0 8px 30px rgba(16,16,16,0.06);
+    }
+    .hero-card img{width:100%; height:260px; object-fit:cover; border-radius:12px}
+    .flavor-list{display:flex; gap:10px; margin-top:12px; flex-wrap:wrap}
+    .flavor-pill{background:#fff; padding:10px 12px; border-radius:999px; font-weight:600; box-shadow:0 6px 18px rgba(0,0,0,0.03)}
+
+    /* Sections */
+    .container{max-width:1200px; margin:28px auto; padding:0 22px}
+    .section-title{display:flex; align-items:end; justify-content:space-between; gap:12px}
+    .grid{display:grid; grid-template-columns:repeat(3,1fr); gap:16px; margin-top:16px}
+    .card{
+      background:var(--card);
+      border-radius:14px;
+      padding:14px;
+      box-shadow:0 6px 18px rgba(16,16,16,0.04);
+      overflow:hidden;
+    }
+    .card img{width:100%; height:160px; object-fit:cover; border-radius:10px}
+    .card h3{margin:10px 0 6px; font-size:18px}
+    .card p{margin:0; color:var(--muted); font-size:14px}
+
+    /* Carousel / bestsellers */
+    .carousel{
+      display:flex;
+      gap:12px;
+      overflow:hidden;
+      align-items:center;
+      margin-top:14px;
+    }
+    .carousel-track{
+      display:flex;
+      gap:12px;
+      transition:transform .45s cubic-bezier(.22,.9,.39,1);
+    }
+    .carousel-item{
+      min-width:200px;
+      background:var(--card);
+      border-radius:12px;
+      padding:10px;
+      box-shadow:0 6px 18px rgba(16,16,16,0.04);
+      text-align:center;
+    }
+    .carousel-item img{width:100%; height:120px; object-fit:cover; border-radius:8px}
+
+    /* Newsletter */
+    .newsletter{
+      display:flex;
+      gap:12px;
+      margin-top:16px;
+      background:linear-gradient(90deg,#fff,#fff7fb);
+      padding:16px;
+      border-radius:12px;
+      align-items:center;
+    }
+    .newsletter input{
+      flex:1; padding:12px 14px; border-radius:8px; border:1px solid rgba(20,20,20,0.06)
+    }
+
+    /* Footer */
+    footer{
+      margin-top:30px;
+      background:linear-gradient(180deg,#fff,#fff8fb);
+      padding:28px 6%;
+      border-top:1px solid rgba(20,20,20,0.03);
+    }
+    .footer-grid{display:flex; gap:20px; flex-wrap:wrap; align-items:center; justify-content:space-between}
+    .socials{display:flex; gap:10px}
+
+    /* Responsive */
+    @media (max-width:980px){
+      .hero{grid-template-columns:1fr; padding:26px}
+      .grid{grid-template-columns:repeat(2,1fr)}
+      .mobile-toggle{display:block}
+      nav{display:none}
+    }
+    @media (max-width:560px){
+      h1{font-size:28px}
+      .grid{grid-template-columns:1fr}
+      .carousel-item{min-width:160px}
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header class="site-header" role="banner">
+    <img src="C:\Users\Anshu\OneDrive\Documents\logo.JPG" width="50" height="auto">
+    <div> <div style="font-weight:700">Kwality Wall's</div>
+     <div style="font-size:12px; color:var(--muted)">Delicious since day one</div></div>
+      
+    </a>
+
+    <nav role="navigation" aria-label="Main">
+      <a href="#"></a>
+      <a href="#"></a>
+      <a href="#"></a>
+      <a href="#"></a>
+      <a href="#"></a>
+      <a href="aboutus.html">About Us</a>
+    </nav>
+
+    <div style="display:flex; gap:12px; align-items:center">
+      <a href="#" class="cta">Shop</a>
+      <button class="mobile-toggle" aria-label="Toggle menu" onclick="toggleNav()">☰</button>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <main>
+    <section class="hero" aria-label="Hero">
+      <div class="hero-left">
+        <div class="eyebrow">New — Summer Collection</div>
+        <h1>Cool down with the creamiest, dreamiest ice cream</h1>
+        <p class="lead">Indulge in a world of flavors — from classic vanilla and chocolate to bold fruit blends and seasonal specials. Handcrafted for moments of joy.</p>
+
+        <div class="hero-cta">
+          <a href="#" class="btn btn-primary">Explore Flavors</a>
+          <a href="#" class="btn btn-outline">Find a Store</a>
+        </div>
+
+        <div style="margin-top:18px;">
+          <div style="display:flex; gap:12px; flex-wrap:wrap">
+            <div style="background:#fff; padding:10px 12px; border-radius:12px; box-shadow:0 6px 18px rgba(16,16,16,0.04)">
+              <strong>Free delivery</strong>
+              <div style="font-size:13px; color:var(--muted)">On orders over ₹499</div>
+            </div>
+            <div style="background:#fff; padding:10px 12px; border-radius:12px; box-shadow:0 6px 18px rgba(16,16,16,0.04)">
+              <strong>100+ flavors</strong>
+              <div style="font-size:13px; color:var(--muted)">Classic & limited editions</div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <aside class="hero-card" aria-label="Featured flavors">
+        <img src="C:\Users\Anshu\OneDrive\Documents\man.JPG">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-top:12px">
+          <div>
+            <div style="font-weight:700">Summer Spotlight</div>
+            <div style="color:var(--muted); font-size:13px">Mango delight & Berry swirl</div>
+          </div>
+          <div style="text-align:right">
+            <div style="font-weight:800; color:var(--primary); font-size:20px">₹99</div>
+            <div style="color:var(--muted); font-size:12px">per cup</div>
+          </div>
+        </div>
+
+        <div class="flavor-list">
+          <div class="flavor-pill">Mango</div>
+          <div class="flavor-pill">Chocolate</div>
+          <div class="flavor-pill">Strawberry</div>
+          <div class="flavor-pill">Pistachio</div>
+        </div>
+      </aside>
+    </section>
+
+    <!-- Featured flavors -->
+    <section class="container" aria-label="Featured flavors">
+      <div class="section-title">
+        <h2 style="margin:0">Featured Flavors</h2>
+        <a href="#" style="font-weight:700; color:var(--primary); text-decoration:none">See all</a>
+      </div>
+
+      <div class="grid" style="margin-top:16px">
+        <article class="card" aria-label="Mango Blast">
+          <img src="C:\Users\Anshu\OneDrive\Documents\bla.JPG">
+          <h3>Mango Blast</h3>
+          <p>Fresh Alphonso mangoes blended into creamy perfection.</p>
+        </article>
+
+        <article class="card" aria-label="Classic Chocolate">
+          <img src="C:\Users\Anshu\OneDrive\Documents\cho.JPG">
+          <h3>Classic Chocolate</h3>
+          <p>Rich cocoa with a velvety finish — a timeless favorite.</p>
+        </article>
+
+        <article class="card" aria-label="Pistachio Royale">
+          <img src="C:\Users\Anshu\OneDrive\Documents\pisc.JPG">
+          <h3>Pistachio Royale</h3>
+          <p>Crunchy pistachios folded into creamy base for texture and taste.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- Bestsellers carousel -->
+    <section class="container" aria-label="Bestsellers">
+      <div class="section-title">
+        <h2 style="margin:0">Bestsellers</h2>
+        <div style="display:flex; gap:8px; align-items:center">
+          <button onclick="slide(-1)" aria-label="Prev" style="border:0; background:#fff; padding:10px; border-radius:8px; box-shadow:0 6px 18px rgba(16,16,16,0.04)">‹</button>
+          <button onclick="slide(1)" aria-label="Next" style="border:0; background:#fff; padding:10px; border-radius:8px; box-shadow:0 6px 18px rgba(16,16,16,0.04)">›</button>
+        </div>
+      </div>
+
+      <div class="carousel" style="margin-top:12px;">
+        <div id="track" class="carousel-track" role="list">
+          <div class="carousel-item" role="listitem">
+            <img src="C:\Users\Anshu\OneDrive\Documents\vanila.JPG">
+            <div style="font-weight:700; margin-top:8px">Creamy Vanilla</div>
+            <div style="color:var(--muted); font-size:13px">Classic tub</div>
+          </div>
+
+          <div class="carousel-item" role="listitem">
+            <img src="C:\Users\Anshu\OneDrive\Documents\str.JPg">
+            <div style="font-weight:700; margin-top:8px">Strawberry Swirl</div>
+            <div style="color:var(--muted); font-size:13px">Fruity & fresh</div>
+          </div>
+
+          <div class="carousel-item" role="listitem">
+            <img src="https://images.unsplash.com/photo-1499636136210-6f4ee915583e?q=80&w=1400&auto=format&fit=crop&ixlib=rb-4.0.3&s=8c9a0f3b4d1a3b2c6e9e2f1a4a5d8f2c" alt="Chocolate bar ice cream">
+            <div style="font-weight:700; margin-top:8px">Double Chocolate</div>
+            <div style="color:var(--muted); font-size:13px">For chocoholics</div>
+          </div>
+
+          <div class="carousel-item" role="listitem">
+            <img src="C:\Users\Anshu\OneDrive\Documents\cokies.JPG">
+            <div style="font-weight:700; margin-top:8px">Almond Crunch</div>
+            <div style="color:var(--muted); font-size:13px">Nutty & rich</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Newsletter & store finder -->
+    <section class="container" aria-label="Stay in touch">
+      <div style="display:flex; gap:18px; flex-wrap:wrap; align-items:center; justify-content:space-between">
+        <div style="flex:1; min-width:260px">
+          <h3 style="margin:0 0 8px 0">Join the scoop club</h3>
+          <p style="margin:0; color:var(--muted)">Get exclusive offers, early access to new flavors and seasonal promos.</p>
+
+          <div class="newsletter" style="margin-top:12px">
+            <input type="email" placeholder="Enter your email" aria-label="Email address">
+            <button class="btn btn-primary">Subscribe</button>
+          </div>
+        </div>
+
+        <div style="min-width:280px; background:linear-gradient(90deg,#fff,#fff7fb); padding:12px; border-radius:12px; box-shadow:0 6px 18px rgba(16,16,16,0.04)">
+          <div style="font-weight:700">Find a store near you</div>
+          <div style="color:var(--muted); font-size:13px; margin:6px 0">Enter your city or pin code</div>
+          <div style="display:flex; gap:8px">
+            <input style="flex:1; padding:10px; border-radius:8px; border:1px solid rgba(20,20,20,0.06)" placeholder="City or PIN">
+            <button class="btn btn-outline">Search</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div style="font-weight:800">Kwality Wall's</div>
+          <div style="color:var(--muted); font-size:13px; margin-top:6px">Delighting you with irresistible ice cream</div>
+        </div>
+
+        <div style="display:flex; gap:24px; align-items:center; flex-wrap:wrap;">
+          <nav aria-label="Footer links" style="display:flex; gap:12px;">
+            <a href="#" style="color:var(--muted); text-decoration:none">Privacy</a>
+            <a href="#" style="color:var(--muted); text-decoration:none">T&C</a>
+            <a href="#" style="color:var(--muted); text-decoration:none">Careers</a>
+          </nav>
+
+          <div class="socials" aria-label="Social links">
+            <!-- Simple SVG icons (placeholders) -->
+            <a href="#" aria-label="Facebook" style="display:inline-flex; align-items:center; justify-content:center; width:36px; height:36px; border-radius:8px; background:#fff; box-shadow:0 6px 18px rgba(16,16,16,0.04)"><svg width="16" height="16" viewBox="0 0 24 24" fill="#3b5998" xmlns="http://www.w3.org/2000/svg"><path d="M22 12C22 6.47715 17.5228 2 12 2C6.47715 2 2 6.47715 2 12C2 17.0213 5.65685 21.1283 10.4375 21.8789V14.8906H7.89844V12H10.4375V9.79688C10.4375 7.28516 11.93 5.90625 14.2158 5.90625C15.3076 5.90625 16.4531 6.10156 16.4531 6.10156V8.57031H15.0391C13.6484 8.57031 13.2812 9.38867 13.2812 10.2266V12H16.3359L15.8525 14.8906H13.2812V21.8789C18.062 21.1283 22 17.0213 22 12Z"/></svg></a>
+
+            <a href="#" aria-label="Instagram" style="display:inline-flex; align-items:center; justify-content:center; width:36px; height:36px; border-radius:8px; background:#fff; box-shadow:0 6px 18px rgba(16,16,16,0.04)"><svg width="16" height="16" viewBox="0 0 24 24" fill="#e1306c" xmlns="http://www.w3.org/2000/svg"><path d="M7 2C4.23858 2 2 4.23858 2 7V17C2 19.7614 4.23858 22 7 22H17C19.7614 22 22 19.7614 22 17V7C22 4.23858 19.7614 2 17 2H7ZM12 7.5C14.4853 7.5 16.5 9.51472 16.5 12C16.5 14.4853 14.4853 16.5 12 16.5C9.51472 16.5 7.5 14.4853 7.5 12C7.5 9.51472 9.51472 7.5 12 7.5ZM18 7.25C18 7.66421 17.6642 8 17.25 8C16.8358 8 16.5 7.66421 16.5 7.25C16.5 6.83579 16.8358 6.5 17.25 6.5C17.6642 6.5 18 6.83579 18 7.25Z"/></svg></a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Simple mobile nav toggle (shows/hides the nav menu)
+    function toggleNav(){
+      const nav = document.querySelector('nav');
+      if(!nav) return;
+      if(getComputedStyle(nav).display === 'none'){
+        nav.style.display = 'flex';
+        nav.style.flexDirection = 'column';
+        nav.style.position = 'absolute';
+        nav.style.right = '18px';
+        nav.style.top = '64px';
+        nav.style.background = 'white';
+        nav.style.padding = '12px';
+        nav.style.borderRadius = '12px';
+        nav.style.boxShadow = '0 10px 30px rgba(16,16,16,0.08)';
+      } else {
+        nav.style.display = 'none';
+      }
+    }
+
+    // Simple carousel sliding
+    const track = document.getElementById('track');
+    let pos = 0;
+    function slide(dir){
+      // dir = 1 for next, -1 for prev
+      const itemWidth = track.querySelector('.carousel-item').offsetWidth + 12; // gap included
+      const visibleWidth = track.parentElement.offsetWidth;
+      const totalWidth = track.scrollWidth;
+      pos -= dir * itemWidth;
+      // clamp
+      pos = Math.max(Math.min(pos, 0), Math.min(0, visibleWidth - totalWidth));
+      track.style.transform = 'translateX(' + pos + 'px)';
+    }
+
+    // Optional: auto-resize on window to correct pos clamp if needed
+    window.addEventListener('resize', () => {
+      pos = Math.max(Math.min(pos, 0), Math.min(0, track.parentElement.offsetWidth - track.scrollWidth));
+      track.style.transform = 'translateX(' + pos + 'px)';
+    });
+  </script>
+
+</body>
+</html>

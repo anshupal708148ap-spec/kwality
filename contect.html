@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Contact — Kwality Wall's</title>
+  <meta name="description" content="Contact Kwality Wall's — find store help, feedback, partnership and product enquiries." />
+  <style>
+    /* Simple, responsive contact page - single file */
+    :root{--accent:#e83e8c;--muted:#6b6b6b;--bg:#f7f8fb;--card:#ffffff}
+    html,body{height:100%;}
+    body{margin:0;font-family:Inter,system-ui,Arial,sans-serif;background:var(--bg);color:#111}
+    .wrap{max-width:1000px;margin:28px auto;padding:20px}
+    header{display:flex;align-items:center;gap:16px}
+    header h1{margin:0;font-size:22px}
+    .grid{display:grid;grid-template-columns:1fr;gap:18px;margin-top:18px}
+    @media(min-width:900px){.grid{grid-template-columns:1fr 400px}}
+
+    .card{background:var(--card);border-radius:12px;padding:18px;box-shadow:0 6px 20px rgba(16,18,20,0.06)}
+    label{display:block;font-weight:600;margin-bottom:6px}
+    .small{font-size:13px;color:var(--muted);margin-top:6px}
+
+    input[type=text],input[type=email],input[type=tel],select,textarea{
+      width:100%;padding:10px;border-radius:8px;border:1px solid #e6e7ea;font-size:15px;box-sizing:border-box;
+    }
+    textarea{min-height:120px;resize:vertical}
+
+    .row{display:grid;grid-template-columns:1fr;gap:12px}
+    @media(min-width:600px){.row.two{grid-template-columns:1fr 1fr}}
+
+    .btn{display:inline-block;padding:10px 14px;border-radius:10px;background:var(--accent);color:#fff;text-decoration:none;font-weight:700;border:none;cursor:pointer}
+    .btn:disabled{opacity:0.6;cursor:not-allowed}
+
+    .meta{font-size:14px;color:var(--muted)}
+    .contact-list{display:flex;flex-direction:column;gap:12px}
+
+    .map{width:100%;height:260px;border-radius:10px;overflow:hidden}
+    .socials{display:flex;gap:8px;margin-top:8px}
+    .socials a{display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;border-radius:8px;background:#f1f2f4;text-decoration:none}
+
+    footer{margin-top:18px;font-size:13px;color:var(--muted);text-align:center}
+
+    /* tiny accessible focus state */
+    :focus{outline:3px solid rgba(232,62,140,0.18);outline-offset:3px}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <svg width="44" height="44" viewBox="0 0 24 24" fill="none" aria-hidden>
+        <rect width="24" height="24" rx="6" fill="var(--accent)" />
+        <path d="M6 12h12" stroke="#fff" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      <div>
+        <h1>Contact Kwality Wall's</h1>
+        <div class="meta">Questions about products, stores, partnerships or feedback — we&apos;re here to help.</div>
+      </div>
+    </header>
+
+    <main class="grid">
+      <!-- LEFT: Contact form -->
+      <section class="card" aria-labelledby="contactFormTitle">
+        <h2 id="contactFormTitle">Get in touch</h2>
+        <p class="small">Fill the form below and we will get back to you within a few business days. (This example uses client-side validation and shows how to POST to your backend.)</p>
+
+        <form id="contactForm" class="mt" autocomplete="on" novalidate>
+          <div class="row two">
+            <div>
+              <label for="name">Full name</label>
+              <input id="name" name="name" type="text" placeholder="Your full name" required />
+            </div>
+            <div>
+              <label for="email">Email address</label>
+              <input id="email" name="email" type="email" placeholder="you@example.com" required />
+            </div>
+          </div>
+
+          <div class="row two" style="margin-top:10px">
+            <div>
+              <label for="phone">Phone (optional)</label>
+              <input id="phone" name="phone" type="tel" placeholder="+91 98765 43210" />
+            </div>
+            <div>
+              <label for="city">City (optional)</label>
+              <input id="city" name="city" type="text" placeholder="City or locality" />
+            </div>
+          </div>
+
+          <div style="margin-top:10px">
+            <label for="topic">Topic</label>
+            <select id="topic" name="topic">
+              <option value="general">General enquiry</option>
+              <option value="store">Store location / franchise</option>
+              <option value="product">Product / ingredients</option>
+              <option value="feedback">Feedback / complaint</option>
+              <option value="partnership">Partnership / corporate</option>
+            </select>
+          </div>
+
+          <div style="margin-top:10px">
+            <label for="message">Message</label>
+            <textarea id="message" name="message" placeholder="How can we help? Tell us as much as you can..." required></textarea>
+            <div class="small">Tip: include store name/location if your message is about a specific outlet.</div>
+          </div>
+
+          <div style="margin-top:12px;display:flex;gap:10px;align-items:center">
+            <input id="consent" name="consent" type="checkbox" required />
+            <label for="consent" style="margin:0;font-weight:500">I agree to be contacted about this enquiry.</label>
+          </div>
+
+          <div style="margin-top:12px;display:flex;gap:10px;align-items:center">
+            <button class="btn" type="submit" id="submitBtn">Send message</button>
+            <button type="button" id="mailtoBtn" class="btn" style="background:#4a90e2">Send via email</button>
+            <div id="formStatus" aria-live="polite" style="margin-left:8px;color:var(--muted)"></div>
+          </div>
+        </form>
+
+        <script>
+          // Simple client-side handling for demo purposes.
+          const form = document.getElementById('contactForm');
+          const status = document.getElementById('formStatus');
+          const submitBtn = document.getElementById('submitBtn');
+          const mailtoBtn = document.getElementById('mailtoBtn');
+
+          form.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            // basic validity
+            if (!form.checkValidity()){
+              status.textContent = 'Please fill all required fields.';
+              return;
+            }
+            submitBtn.disabled = true;
+            status.textContent = 'Sending...';
+
+            const data = {
+              name: form.name.value.trim(),
+              email: form.email.value.trim(),
+              phone: form.phone.value.trim(),
+              city: form.city.value.trim(),
+              topic: form.topic.value,
+              message: form.message.value.trim()
+            };
+
+            try{
+              // Replace the URL below with your backend endpoint that accepts JSON POST requests.
+              // Example: https://api.yoursite.com/contact
+              const endpoint = 'https://example.com/api/contact';
+
+              // The fetch is commented out because this demo doesn't have an actual backend.
+              // Uncomment and update endpoint when you have a server to receive the messages.
+              // const resp = await fetch(endpoint, { method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify(data) });
+              // if(!resp.ok) throw new Error('Network response was not ok');
+
+              // For demo: simulate success
+              await new Promise(r => setTimeout(r, 700));
+              status.textContent = 'Message sent — we will contact you soon.';
+              form.reset();
+            }catch(err){
+              console.error(err);
+              status.textContent = 'Something went wrong. Try again later.';
+            }finally{ submitBtn.disabled = false }
+          });
+
+          // Mailto fallback
+          mailtoBtn.addEventListener('click', ()=>{
+            const subject = encodeURIComponent('Kwality Wall\'s enquiry from website');
+            const body = encodeURIComponent(Name: ${form.name.value}\nEmail: ${form.email.value}\nPhone: ${form.phone.value}\nCity: ${form.city.value}\nTopic: ${form.topic.value}\n\nMessage:\n${form.message.value});
+            window.location.href = mailto:info@kwalitywalls.example?subject=${subject}&body=${body};
+          });
+        </script>
+      </section>
+
+      <!-- RIGHT: Contact details, map and social -->
+      <aside class="card" aria-label="Contact details and locations">
+        <h3>Contact details</h3>
+        <div class="contact-list">
+          <div>
+            <strong>Customer Care</strong>
+            <div class="small">Toll-free: <a href="tel:1800123456">1800-123-456</a></div>
+            <div class="small">Email: <a href="mailto:info@kwalitywalls.example">info@kwalitywalls.example</a></div>
+          </div>
+
+          <div>
+            <strong>Sales / Partnerships</strong>
+            <div class="small">Email: <a href="mailto:partners@kwalitywalls.example">partners@kwalitywalls.example</a></div>
+          </div>
+
+          <div>
+            <strong>Head Office (example)</strong>
+            <div class="small">Kwality Wall's - Corporate Office, Mumbai, India</div>
+            <div class="small">Working hours: Mon–Fri 9:30 — 18:00</div>
+          </div>
+        </div>
+
+        <hr style="margin:14px 0;border:none;border-top:1px solid #eef0f3" />
+
+        <h4>Find a store</h4>
+        <p class="small">Search nearby Kwality Wall's outlets using Google Maps. (This iframe uses a generic search query — replace the query for a specific place ID.)</p>
+        <div class="map" role="region" aria-label="Map showing example kwality walls locations">
+          <iframe src="https://www.google.com/maps?q=Kwality+Wall's+ice+cream&output=embed" width="100%" height="100%" style="border:0" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+        </div>
+
+        <div style="margin-top:12px">
+          <div class="socials" aria-hidden>
+            <a href="#" title="Facebook" aria-label="Facebook">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M19 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h7v-7H9v-3h3V9.5C12 7 13.5 6 15.9 6c.9 0 1.8.1 1.8.1V9h-1.1c-1 0-1.3.6-1.3 1.2V12h2.3l-.4 3H15v7h4a2 2 0 0 0 2-2V5a2 2 0 0 0-2-2z" fill="#333"/></svg>
+            </a>
+            <a href="#" title="Instagram" aria-label="Instagram">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><rect x="4" y="4" width="16" height="16" rx="4" stroke="#333" stroke-width="1.2"/><circle cx="12" cy="12" r="3" stroke="#333" stroke-width="1.2"/><circle cx="17.5" cy="6.5" r="0.5" fill="#333"/></svg>
+            </a>
+            <a href="#" title="X / Twitter" aria-label="X">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M23 3a10.9 10.9 0 0 1-3.14 1.53A4.48 4.48 0 0 0 22.4 1s-1.57.83-2.5 1.12A4.48 4.48 0 0 0 12.07 6v1A10.66 10.66 0 0 1 3 4s-4 9 5 13a11.64 11.64 0 0 1-7 2c9 5 20 0 20-11.5A4.5 4.5 0 0 0 23 3z" fill="#333"/></svg>
+            </a>
+          </div>
+        </div>
+
+      </aside>
+    </main>
+
+    <footer>
+      <div class="small">This is a template contact page for Kwality Wall's. Replace example emails, phone numbers and the POST endpoint with the real values for your website or backend.</div>
+    </footer>
+  </div>
+</body>
+</html>
